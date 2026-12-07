@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffb6d9">
+  <meta name="description" content="A birthday surprise made with love for Brindha.">
+  <title>Happy Birthday Brindha ❤️</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Georgia, serif;
+      background: linear-gradient(135deg, #ffb6d9, #d9b8ff, #ffc6e5);
+      color: white;
+      text-align: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    header { padding: 22px; font-size: 22px; letter-spacing: 3px; }
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(38px, 9vw, 70px);
+      text-shadow: 0 0 20px #ff4da6;
+      animation: glow 2s infinite alternate;
+    }
+    .hero p { font-size: 19px; margin: 20px; }
+    button {
+      padding: 13px 25px;
+      border: none;
+      border-radius: 30px;
+      background: #ff4d94;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 10px;
+      transition: transform .3s, background .3s;
+    }
+    button:hover { transform: scale(1.06); background: #d92b78; }
+    button:focus-visible, .cake:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+    section { padding: 65px 20px; }
+    .card {
+      max-width: 650px;
+      margin: 20px auto;
+      padding: 30px;
+      border-radius: 25px;
+      background: rgba(255,255,255,.22);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 30px #a94b8a55;
+      line-height: 1.7;
+    }
+    h2 { margin-bottom: 20px; font-size: 32px; }
+    #surprise { display: none; font-size: 21px; line-height: 1.8; }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 15px;
+      max-width: 750px;
+      margin: auto;
+    }
+    .gallery img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 3px solid white;
+      transition: transform .4s;
+      background: rgba(255,255,255,.2);
+    }
+    .gallery img:hover { transform: scale(1.04); }
+    .cake { font-size: 90px; cursor: pointer; transition: transform .3s; }
+    .cake:hover { transform: scale(1.12); }
+    .heart {
+      position: fixed;
+      bottom: -30px;
+      animation: float 6s linear forwards;
+      pointer-events: none;
+      z-index: 5;
+    }
+    @keyframes float {
+      to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff4da6; }
+      to { text-shadow: 0 0 35px #fff, 0 0 50px #ff4da6; }
+    }
+    footer { padding: 30px; background: #a34b85; line-height: 1.8; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>🌸 A SPECIAL DAY FOR BRINDHA 🌸</header>
+
+  <main>
+    <div class="hero">
+      <h1>Happy Birthday<br>Brindha! 🎂</h1>
+      <p>A beautiful day for a beautiful soul 💗</p>
+      <button type="button" onclick="document.getElementById('message').scrollIntoView({behavior:'smooth'})">
+        Open Your Surprise 🎁
+      </button>
+      <p>✨ A day filled with happiness ✨</p>
+    </div>
+
+    <section id="message">
+      <div class="card">
+        <h2>💌 A Special Message</h2>
+        <p>
+          Dear Brindha,<br><br>
+          Wishing you a birthday filled with happiness,
+          beautiful memories, endless smiles and wonderful
+          moments. May every new day bring you something
+          special. Keep shining and always be happy! 💖
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>📸 Beautiful Memories</h2>
+      <div class="gallery">
+        <img src="photo1.jpg" alt="A favourite memory with Brindha">
+        <img src="photo2.jpg" alt="Another lovely memory with Brindha">
+        <img src="photo3.jpg" alt="A special moment with Brindha">
+      </div>
+      <p style="margin-top:15px">Add your favourite photos here 💗</p>
+    </section>
+
+    <section>
+      <h2>🎂 Make A Birthday Wish</h2>
+      <div class="cake" role="button" tabindex="0" aria-label="Make a birthday wish" onclick="cakeWish()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();cakeWish();}">🎂</div>
+      <p id="cakeText" aria-live="polite">Tap the cake to make a wish!</p>
+    </section>
+
+    <section>
+      <div class="card">
+        <h2>🎁 A Secret Surprise</h2>
+        <button type="button" onclick="reveal()" aria-expanded="false" aria-controls="surprise">Open Your Gift 💝</button>
+        <p id="surprise">
+          You deserve all the happiness in the world! 🌷
+          <br>Keep smiling, Brindha! ❤️
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>🎵 Birthday Music</h2>
+      <audio id="music" loop preload="none">
+        <source src="birthday.mp3" type="audio/mpeg">
+      </audio>
+      <button type="button" onclick="toggleMusic()" aria-controls="music">▶ Play / Pause Music</button>
+      <p id="musicStatus" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer>
+    Made with 💗 especially for Brindha
+    <p>Once again, Happy Birthday! 🎉</p>
+  </footer>
+
+  <script>
+    function reveal() {
+      const box = document.getElementById('surprise');
+      const button = document.querySelector('[aria-controls="surprise"]');
+      const opening = box.style.display !== 'block';
+      box.style.display = opening ? 'block' : 'none';
+      button.setAttribute('aria-expanded', String(opening));
+      if (opening) createHearts();
+    }
+
+    function cakeWish() {
+      document.getElementById('cakeText').textContent =
+        '🌟 May all your beautiful wishes come true! 🌟';
+      createHearts();
+    }
+
+    async function toggleMusic() {
+      const music = document.getElementById('music');
+      const status = document.getElementById('musicStatus');
+      if (music.paused) {
+        try {
+          await music.play();
+          status.textContent = 'Music is playing 🎶';
+        } catch {
+          status.textContent = 'Add a birthday.mp3 file to the site to play music.';
+        }
+      } else {
+        music.pause();
+        status.textContent = 'Music paused.';
+      }
+    }
+
+    function createHearts() {
+      for (let i = 0; i < 20; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.textContent = ['💗', '💕', '🌸', '✨'][Math.floor(Math.random() * 4)];
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.fontSize = '25px';
+        heart.style.animationDuration = (3 + Math.random() * 4) + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 7000);
+      }
+    }
+
+    // Occasional floating decorations, with a pause when the tab is hidden.
+    setInterval(() => {
+      if (!document.hidden && Math.random() > .5) createHearts();
+    }, 5000);
+  </script>
+</body>
+</html>
